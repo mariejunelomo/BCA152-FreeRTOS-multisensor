@@ -96,3 +96,27 @@ The tasks communicate through FreeRTOS queues and an event group. A mutex protec
 The `AlarmTask` waits for sensor data using `xQueueReceive()` with `portMAX_DELAY`. This allows it to remain blocked until new data is available instead of continuously checking the queue.
 
 The `DisplayTask` is the sole owner of the OLED display, preventing multiple tasks from directly controlling the same display resource.
+
+## Hardware / Simulated Components
+
+The project uses an ESP32 DevKit C V4 and peripheral components configured in the Wokwi simulator. The simulation represents a multisensor room monitoring system without requiring a physical hardware setup.
+
+### Main Controller
+
+- **ESP32 DevKit C V4:** Serves as the main controller and runs the application using ESP-IDF and native FreeRTOS APIs.
+
+### Sensors and Input Components
+
+- **DHT22 Temperature and Humidity Sensor:** Measures room temperature and relative humidity. The `SensorTask` reads and processes the sensor data.
+- **Photoresistor (LDR):** Measures changes in light intensity through an analog input. The system converts the ADC reading into a light-level percentage from 0 to 100; this is not a calibrated lux measurement.
+- **PIR Motion Sensor:** Detects movement in the monitored area. The `MotionTask` uses its output to manage the ACTIVE and INACTIVE system states.
+- **KY-040 Rotary Encoder:** Provides user input for navigating the OLED display modes. The `InputTask` detects rotation direction and updates the selected mode.
+
+### Display and Output Components
+
+- **SSD1306 OLED Display:** A 128 × 64 display that presents temperature, humidity, light level, and motion information. It communicates with the ESP32 through I²C and is controlled exclusively by the `DisplayTask`.
+- **Buzzer:** Provides an audible temperature alert. The `AlarmTask` activates it when the temperature is below 18 degrees C or above 30 degrees C. Invalid temperature readings do not activate the alarm.
+
+### Simulation Environment
+
+The circuit is configured in `diagram.json` and is intended to run in the Wokwi simulator. The project uses simulated sensor inputs and output components for functional testing. The results should not be interpreted as verification on a physical ESP32 board or physical sensors.
