@@ -120,3 +120,21 @@ The project uses an ESP32 DevKit C V4 and peripheral components configured in th
 ### Simulation Environment
 
 The circuit is configured in `diagram.json` and is intended to run in the Wokwi simulator. The project uses simulated sensor inputs and output components for functional testing. The results should not be interpreted as verification on a physical ESP32 board or physical sensors.
+
+## Pin Configuration
+
+The following table lists the GPIO connections between the ESP32 DevKit C V4 and the simulated components in Wokwi.
+
+| Component | Pin / Signal | ESP32 GPIO |
+|---|---|---|
+| DHT22 | Data | GPIO4 |
+| LDR | Analog Output (AO) | GPIO34 |
+| SSD1306 OLED | SDA | GPIO21 |
+| SSD1306 OLED | SCL | GPIO22 |
+| KY-040 Rotary Encoder | CLK | GPIO32 |
+| KY-040 Rotary Encoder | DT | GPIO33 |
+| KY-040 Rotary Encoder | SW | GPIO25 |
+| PIR Motion Sensor | OUT | GPIO27 |
+| Buzzer | Signal | GPIO26 |
+
+The OLED display uses the I2C communication interface. The LDR uses an analog input, while the DHT22, encoder, PIR sensor, and buzzer use their assigned digital GPIO connections.
