@@ -247,3 +247,31 @@ The current motion detection status is sent separately through `motionQueue`, wh
 The `DisplayTask` receives state updates and controls the OLED display accordingly. It powers on the display in the `ACTIVE` state and clears and powers it off in the `INACTIVE` state.
 
 The state evaluation logic is implemented in `src/system_state.cpp`, while the PIR monitoring and state transitions are handled in `src/motion.cpp`.
+
+## Repository Structure
+
+The repository is organized into source files, header files, native unit tests, and project configuration files.
+
+### Main Directories
+
+- **include/** - Header files and shared declarations.
+- **src/** - FreeRTOS tasks, sensor handling, display control, alarm logic, and system-state logic.
+- **test/** - Native unit tests for alarm logic, display navigation, and system-state evaluation.
+- **lib/** - PlatformIO project library directory.
+- **.vscode/** - Visual Studio Code configuration files.
+
+### Main Configuration Files
+
+- **CMakeLists.txt** - ESP-IDF project build configuration.
+- **platformio.ini** - PlatformIO environments and settings.
+- **sdkconfig.esp32dev** - ESP32 build configuration.
+- **diagram.json** - Wokwi circuit configuration.
+- **wokwi.toml** - Wokwi firmware and ELF configuration.
+- **.gitignore** - Git ignore rules.
+- **README.md** - Project documentation.
+
+### Unit Test Files
+
+- test/test_alarm/test_alarm.cpp
+- test/test_display_navigation/test_display_navigation.cpp
+- test/test_system_state/test_system_state.cpp
