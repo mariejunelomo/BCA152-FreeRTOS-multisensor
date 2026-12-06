@@ -171,3 +171,47 @@ Tasks use delays and queue operations to avoid continuously consuming processing
 - `DisplayTask` uses queue operations and timed delays while processing display updates.
 
 The task creation settings are defined in `src/main.cpp`.
+
+## Inter-Task Communication
+
+The application uses FreeRTOS queues, an event group, and a mutex to coordinate communication between tasks and protect shared serial output.
+
+### Queue Communication
+
+The system creates five queues with different capacities and data types.
+
+| Queue | Length | Data Type | Sender | Receiver | Purpose |
+|---|---:|---|---|---|---|
+| `sensorQueue` | 5 | `SensorData` | `SensorTask` | `DisplayTask` | Transfers temperature, humidity, and light-level readings for display. |
+| `alarmQueue` | 5 | `SensorData` | `SensorTask` | `AlarmTask` | Transfers sensor readings for temperature alarm evaluation. |
+| `displayModeQueue` | 1 | `DisplayMode` | `InputTask` | `DisplayTask` | Transfers the selected OLED display mode. |
+| `motionQueue` | 1 | `bool` | `MotionTask` | `DisplayTask` | Transfers the current motion detection status. |
+| `stateQueue` | 1 | `SystemState` | `MotionTask` | `DisplayTask` | Notifies the display task of ACTIVE and INACTIVE state changes. |
+
+The sensor and alarm queues each have a capacity of five items. The display mode, motion, and system state queues each have a capacity of one item because they communicate the latest selection or status.
+
+### Event Group
+
+The `systemEventGroup` contains three event bits used to represent system conditions:
+
+| Event Bit | Definition | Purpose |
+|---|---|---|
+| BIT0 | `EVENT_ACTIVE` | Represents the ACTIVE system state. |
+| BIT1 | `EVENT_MOTION` | Represents detected motion. |
+| BIT2 | `EVENT_ALARM` | Represents an active temperature alarm. |
+
+Tasks set or clear these event bits as the corresponding system conditions change. The `DisplayTask` uses event information when managing the OLED display.
+
+### Mutex Protection
+
+The application uses `serialMutex` to protect shared serial output from simultaneous access by multiple tasks.
+
+The `safe_printf()` function in `src/rtos_objects.cpp` takes the mutex before calling `vprintf()` and releases it afterward. This prevents serial messages from different tasks from being written at the same time and becoming interleaved.
+
+The mutex is created in `src/main.cpp` before tasks and other initialization messages use `safe_printf()`.
+
+### Initialization and Error Handling
+
+The queues, event group, and mutex are initialized in `src/main.cpp`. The application checks whether each object was successfully created. If an object cannot be created, initialization stops instead of continuing with an invalid handle.
+
+The communication object declarations are defined in `include/rtos_objects.h`.
