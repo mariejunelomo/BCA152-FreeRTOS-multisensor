@@ -215,3 +215,35 @@ The mutex is created in `src/main.cpp` before tasks and other initialization mes
 The queues, event group, and mutex are initialized in `src/main.cpp`. The application checks whether each object was successfully created. If an object cannot be created, initialization stops instead of continuing with an invalid handle.
 
 The communication object declarations are defined in `include/rtos_objects.h`.
+
+## State Machine
+
+The system uses a two-state mechanism to represent room activity. The states are `ACTIVE` and `INACTIVE`, and transitions are managed by the `MotionTask` using PIR sensor readings and an inactivity timeout.
+
+### System States
+
+| State | Description | System Behavior |
+|---|---|---|
+| `ACTIVE` | The system is monitoring an active room. | The OLED display is powered on and displays the selected monitoring information. |
+| `INACTIVE` | No motion has been detected for 15 seconds. | The OLED display is cleared and powered off. |
+
+The system starts in the `ACTIVE` state when `MotionTask` begins execution.
+
+### State Transitions
+
+The system follows these transition rules:
+
+- **ACTIVE to INACTIVE:** When no motion is detected and 15 seconds have elapsed since the last detected motion, the system changes to `INACTIVE`.
+- **INACTIVE to ACTIVE:** When the PIR sensor detects motion while the system is `INACTIVE`, the system returns to `ACTIVE`.
+
+The `MotionTask` checks the PIR sensor every 100 milliseconds. It uses the FreeRTOS tick count to determine whether the 15-second inactivity timeout has elapsed.
+
+### State Communication
+
+When a state transition occurs, `MotionTask` sends the updated state through `stateQueue` using `xQueueOverwrite()`. It also updates the `EVENT_ACTIVE` bit in `systemEventGroup`.
+
+The current motion detection status is sent separately through `motionQueue`, while `EVENT_MOTION` is set or cleared according to the PIR sensor reading.
+
+The `DisplayTask` receives state updates and controls the OLED display accordingly. It powers on the display in the `ACTIVE` state and clears and powers it off in the `INACTIVE` state.
+
+The state evaluation logic is implemented in `src/system_state.cpp`, while the PIR monitoring and state transitions are handled in `src/motion.cpp`.
