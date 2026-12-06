@@ -203,7 +203,7 @@ static int read_light_level(void)
 {
     int rawValue = 0;
 
-    printf("LDR: read_light_level() called\n");
+    safe_printf("LDR: read_light_level() called\n");
     fflush(stdout);
 
     esp_err_t result = adc_oneshot_read(
@@ -214,7 +214,7 @@ static int read_light_level(void)
 
     if (result != ESP_OK)
     {
-        printf(
+        safe_printf(
             "LDR: ADC read failed, error = %s\n",
             esp_err_to_name(result)
         );
@@ -222,7 +222,7 @@ static int read_light_level(void)
         return 0;
     }
 
-    printf("LDR: Raw ADC = %d\n", rawValue);
+    safe_printf("LDR: Raw ADC = %d\n", rawValue);
     fflush(stdout);
 
     int lightLevel =
@@ -240,7 +240,7 @@ static int read_light_level(void)
     if (lightLevel > 100)
         lightLevel = 100;
 
-    printf("LDR: Brightness = %d%%\n", lightLevel);
+    safe_printf("LDR: Brightness = %d%%\n", lightLevel);
     fflush(stdout);
 
     return lightLevel;
