@@ -138,3 +138,36 @@ The following table lists the GPIO connections between the ESP32 DevKit C V4 and
 | Buzzer | Signal | GPIO26 |
 
 The OLED display uses the I2C communication interface. The LDR uses an analog input, while the DHT22, encoder, PIR sensor, and buzzer use their assigned digital GPIO connections.
+
+## Task Design
+
+The application uses five FreeRTOS tasks. Each task has a dedicated responsibility and communicates with other tasks through queues, an event group, or protected serial output.
+
+### Task Configuration
+
+| Task | Responsibility | Trigger / Period | Priority | Stack Parameter | Communication |
+|---|---|---|---:|---:|---|
+| `SensorTask` | Reads temperature, humidity, and light-level data. | Every 2 seconds using `vTaskDelayUntil()` | 2 | 4096 | Sends readings to `sensorQueue` and `alarmQueue`. |
+| `AlarmTask` | Evaluates temperature readings and controls the buzzer. | Waits for sensor data from `alarmQueue`. | 2 | 3072 | Receives from `alarmQueue` and updates `EVENT_ALARM`. |
+| `MotionTask` | Monitors PIR input and manages ACTIVE and INACTIVE states. | Polls motion input with a 100 ms loop delay. | 3 | 4096 | Updates `motionQueue`, `stateQueue`, and system event flags. |
+| `DisplayTask` | Manages the OLED and displays the selected monitoring information. | Processes incoming queue data and uses timed waits and delays. | 1 | 4096 | Receives sensor readings, display modes, motion status, and system state. |
+| `InputTask` | Reads rotary encoder input and selects the display mode. | Polls every 10 ms, with an additional 20 ms delay after encoder input. | 3 | 4096 | Sends display selections through `displayModeQueue`. |
+
+### Task Priority Justification
+
+The project uses three priority levels, with priority 3 being the highest assigned priority.
+
+- **Priority 3 - MotionTask and InputTask:** These tasks handle motion detection and rotary encoder input, where timely response to changes is important.
+- **Priority 2 - SensorTask and AlarmTask:** These tasks handle periodic sensor acquisition and temperature-based alarm processing.
+- **Priority 1 - DisplayTask:** The display task has the lowest priority because OLED updates are less time-critical than sensor acquisition, motion detection, and user input.
+
+### Task Blocking and Scheduling
+
+Tasks use delays and queue operations to avoid continuously consuming processing time.
+
+- `SensorTask` uses `vTaskDelayUntil()` to maintain its 2-second sampling interval.
+- `AlarmTask` uses `xQueueReceive()` with `portMAX_DELAY` and remains blocked until sensor data becomes available.
+- `MotionTask` and `InputTask` use timed delays between polling operations.
+- `DisplayTask` uses queue operations and timed delays while processing display updates.
+
+The task creation settings are defined in `src/main.cpp`.
