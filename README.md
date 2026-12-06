@@ -275,3 +275,30 @@ The repository is organized into source files, header files, native unit tests, 
 - test/test_alarm/test_alarm.cpp
 - test/test_display_navigation/test_display_navigation.cpp
 - test/test_system_state/test_system_state.cpp
+
+## Getting Started
+
+### Prerequisites
+
+Install the following software before working with the project:
+
+- **Visual Studio Code** - Code editor used for project development.
+- **PlatformIO IDE extension** - Provides the PlatformIO project environment and build tools.
+- **Wokwi Simulator extension** - Used to run the ESP32 circuit simulation in Visual Studio Code.
+- **Git** - Used to clone the repository and manage project changes.
+
+### Clone the Repository
+
+Open a terminal and clone the project:
+
+```bash
+git clone https://github.com/mariejunelomo/BCA152-FreeRTOS-multisensor.git
+```
+
+Open the cloned BCA152-FreeRTOS-multisensor folder in Visual Studio Code.
+
+### Open the PlatformIO Project
+
+After opening the project folder, allow PlatformIO to recognize the `platformio.ini` configuration. The ESP32 environment is named `esp32dev` and uses the ESP-IDF framework. PlatformIO may download the required platform and framework packages during the first build.
+
+The project also includes a `native` environment for running hardware-independent unit tests on the computer.
