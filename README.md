@@ -66,3 +66,33 @@ The application uses the following FreeRTOS communication objects:
 The OLED displays temperature, humidity, light level, or motion information according to the selected display mode. The buzzer activates when the temperature is below 18 degrees C or above 30 degrees C. Invalid temperature readings do not trigger an alarm.
 
 The system starts in the ACTIVE state. If no motion is detected for 15 seconds, `MotionTask` changes the system state to INACTIVE. When motion is detected again, the system returns to ACTIVE.
+
+## FreeRTOS Architecture
+
+The system uses FreeRTOS multitasking to divide its operations into five independent tasks. Each task has a specific responsibility, allowing sensor acquisition, alarm handling, motion detection, display management, and user input to operate independently.
+
+### Task Scheduling
+
+The application uses FreeRTOS priority-based task scheduling. The five tasks are assigned priorities from 1 to 3, with priority 3 being the highest among the tasks in this project.
+
+- **Priority 3 - MotionTask and InputTask:** These tasks handle motion detection and rotary encoder input, which require responsive input processing.
+- **Priority 2 - SensorTask and AlarmTask:** These tasks handle periodic sensor acquisition and temperature-based alarm control.
+- **Priority 1 - DisplayTask:** This task manages OLED updates and displays the latest monitoring information.
+
+Tasks that wait for data or events can enter the Blocked state, allowing other ready tasks to execute instead of continuously consuming processing time.
+
+### Periodic Execution
+
+The `SensorTask` uses `vTaskDelayUntil()` with a 2,000-millisecond interval to maintain a regular sensor sampling period.
+
+Unlike a simple relative delay using `vTaskDelay()`, `vTaskDelayUntil()` schedules the next execution based on the previous wake-up time. This helps maintain a more consistent periodic execution interval and reduces timing drift caused by task execution time.
+
+Other tasks use queue operations and delays to wait for incoming data or control their polling intervals.
+
+### Task Coordination
+
+The tasks communicate through FreeRTOS queues and an event group. A mutex protects shared serial output when multiple tasks use the `safe_printf()` function.
+
+The `AlarmTask` waits for sensor data using `xQueueReceive()` with `portMAX_DELAY`. This allows it to remain blocked until new data is available instead of continuously checking the queue.
+
+The `DisplayTask` is the sole owner of the OLED display, preventing multiple tasks from directly controlling the same display resource.
