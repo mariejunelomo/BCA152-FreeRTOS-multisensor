@@ -23,3 +23,16 @@ The system includes temperature-based alarm handling, an ACTIVE/INACTIVE room st
 - **FreeRTOS Multitasking:** Separates sensor acquisition, alarm handling, motion monitoring, display management, and user input into five tasks.
 - **Inter-Task Communication:** Uses FreeRTOS queues, an event group, and a mutex to coordinate tasks and protect shared serial output.
 - **Native Unit Tests:** Tests hardware-independent alarm logic, display navigation, and system-state behavior.
+
+## Learning Objectives
+
+- Understand how to develop an ESP32 application using C++, ESP-IDF, and native FreeRTOS APIs.
+- Apply multitasking by dividing the monitoring system into independent tasks with appropriate responsibilities and priorities.
+- Use FreeRTOS queues to exchange sensor readings, display selections, motion information, and system states between tasks.
+- Apply mutexes to protect shared resources and event groups to communicate system events.
+- Implement periodic sensor acquisition and task scheduling using FreeRTOS timing functions.
+- Design a state machine that manages ACTIVE and INACTIVE room states based on motion detection and inactivity timeout.
+- Integrate simulated sensors and output devices, including the DHT22, LDR, PIR sensor, rotary encoder, SSD1306 OLED, and buzzer.
+- Develop hardware-independent logic and verify it through native unit testing with the Unity test framework.
+- Use static code analysis to identify and assess potential code issues.
+- Understand the importance of testing, synchronization, modular design, and task scheduling in real-time embedded systems.
