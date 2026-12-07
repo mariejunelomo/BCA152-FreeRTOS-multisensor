@@ -361,3 +361,32 @@ The `wokwi.toml` configuration identifies the firmware binary and ELF file used 
 The Wokwi circuit represents the ESP32 DevKit C V4 and the configured sensors and output components. Sensor inputs and component behavior are simulated. Simulation results must not be presented as physical hardware verification.
 
 Functional test results should be documented in the Functional Verification section only after the corresponding behavior has been observed in the simulator.
+
+## Unit Testing
+
+The project includes native unit tests using the Unity test framework. These tests run on the development computer and cover hardware-independent application logic without requiring an ESP32 board or Wokwi simulation.
+
+### Test Modules
+
+| Test Module | Coverage | Test Cases |
+|---|---|---:|
+| `test_alarm` | Temperature alarm thresholds, including boundary values | 5 |
+| `test_display_navigation` | Forward and reverse display navigation, including wraparound | 4 |
+| `test_system_state` | ACTIVE and INACTIVE state transitions | 4 |
+| **Total** | | **13** |
+
+### Run the Tests
+
+Run the native test environment from the project root:
+
+```bash
+pio test -e native
+```
+
+The native environment builds the hardware-independent alarm logic, display navigation, and system-state modules using the Unity test framework.
+
+### Test Results
+
+The native unit-test execution completed successfully: **13 of 13 test cases passed**. All three test modules (`test_alarm`, `test_display_navigation`, and `test_system_state`) reported a PASSED status.
+
+These results verify the selected application logic on the host computer. They do not verify sensor readings, FreeRTOS task scheduling, peripheral communication, or complete system behavior in Wokwi or on physical hardware.
