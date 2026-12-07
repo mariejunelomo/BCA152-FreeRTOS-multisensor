@@ -336,3 +336,28 @@ pio check
 ```
 
 Review the reported findings and their interpretation in the Static Code Analysis section.
+
+## Running the Wokwi Simulation
+
+The project uses the Wokwi Simulator extension for Visual Studio Code to simulate the ESP32 circuit and its connected components.
+
+### Start the Simulation
+
+1. Open the project folder in Visual Studio Code.
+2. Make sure the Wokwi Simulator extension is installed.
+3. Build the ESP32 firmware using the `esp32dev` environment:
+
+```bash
+pio run -e esp32dev
+```
+
+4. Confirm that the firmware binary and ELF file are generated in `.pio/build/esp32dev/`.
+5. Open `diagram.json` and use the Wokwi extension to start the simulation.
+
+The `wokwi.toml` configuration identifies the firmware binary and ELF file used by the simulator.
+
+### Simulation Scope
+
+The Wokwi circuit represents the ESP32 DevKit C V4 and the configured sensors and output components. Sensor inputs and component behavior are simulated. Simulation results must not be presented as physical hardware verification.
+
+Functional test results should be documented in the Functional Verification section only after the corresponding behavior has been observed in the simulator.
