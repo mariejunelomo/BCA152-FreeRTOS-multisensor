@@ -390,3 +390,25 @@ The native environment builds the hardware-independent alarm logic, display navi
 The native unit-test execution completed successfully: **13 of 13 test cases passed**. All three test modules (`test_alarm`, `test_display_navigation`, and `test_system_state`) reported a PASSED status.
 
 These results verify the selected application logic on the host computer. They do not verify sensor readings, FreeRTOS task scheduling, peripheral communication, or complete system behavior in Wokwi or on physical hardware.
+
+## Static Code Analysis
+
+The project uses Cppcheck through PlatformIO to identify potential source-code issues. Run the analysis with:
+
+```bash
+pio check
+```
+
+### Analysis Results
+
+| Environment | Status | High | Medium | Low |
+|---|---|---:|---:|---:|
+| `esp32dev` | PASSED | 0 | 0 | 0 |
+| `native` | PASSED | 0 | 0 | 10 |
+| **Total** | **2 succeeded** | **0** | **0** | **10** |
+
+### Findings and Interpretation
+
+The ESP32 firmware environment reported no defects. The native environment reported 10 low-severity style findings, all classified as `unusedFunction`. These findings indicate that Cppcheck did not identify references to those functions within its analyzed source context. Some are firmware task entry points, while others are hardware-independent logic functions used by the unit tests.
+
+No high- or medium-severity findings were reported. The analysis completed successfully in both environments. The low-severity findings are documented rather than treated as proof of runtime defects.
