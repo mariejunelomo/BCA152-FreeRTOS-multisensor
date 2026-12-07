@@ -302,3 +302,37 @@ Open the cloned BCA152-FreeRTOS-multisensor folder in Visual Studio Code.
 After opening the project folder, allow PlatformIO to recognize the `platformio.ini` configuration. The ESP32 environment is named `esp32dev` and uses the ESP-IDF framework. PlatformIO may download the required platform and framework packages during the first build.
 
 The project also includes a `native` environment for running hardware-independent unit tests on the computer.
+
+## Building the Project
+
+The project uses PlatformIO Core with the ESP-IDF framework. Open a terminal in the project root directory before running the following commands.
+
+### Build the ESP32 Firmware
+
+Compile the firmware for the ESP32 DevKit C V4 using the `esp32dev` environment:
+
+```bash
+pio run -e esp32dev
+```
+
+PlatformIO generates the firmware binary and ELF file in `.pio/build/esp32dev/`. These files are referenced by the Wokwi configuration.
+
+### Run Native Unit Tests
+
+The project provides a separate `native` environment for testing hardware-independent application logic on the computer:
+
+```bash
+pio test -e native
+```
+
+The native environment uses the Unity test framework and builds the alarm logic, display navigation, and system-state modules without requiring ESP32 hardware.
+
+### Run Static Code Analysis
+
+Run the configured Cppcheck analysis using:
+
+```bash
+pio check
+```
+
+Review the reported findings and their interpretation in the Static Code Analysis section.
