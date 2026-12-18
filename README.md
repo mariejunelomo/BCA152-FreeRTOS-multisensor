@@ -499,3 +499,13 @@ These results were observed in simulation. They are not verification on a physic
 - Unit tests cover only the hardware-independent logic, not the sensor drivers, the OLED driver, or task timing.
 - The `native` static analysis environment reports 10 low-severity `unusedFunction` findings, which are documented rather than fixed.
 - Readings are only shown on the OLED and the serial monitor; they are not logged or sent over a network.
+
+## Future Improvements
+
+- Build the circuit with physical components and repeat the functional tests on real hardware.
+- Use the encoder push button to change settings such as the alarm thresholds or the inactivity timeout.
+- Read the encoder with GPIO interrupts so that no steps are missed.
+- Calibrate the light sensor to report approximate lux values.
+- Add humidity and light-level alarms.
+- Send readings over Wi-Fi to a dashboard or an MQTT broker and keep a history of the data.
+- Extend the unit tests to the sensor data conversion and queue handling.
