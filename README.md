@@ -549,3 +549,7 @@ The system was demonstrated in the Wokwi simulator.
 7. Trigger motion again to show the OLED turning back on (ACTIVE).
 
 Supporting evidence is available in the [test plan](docs/test-plan.md) and the [architecture documentation](docs/architecture/README.md).
+
+## Project Status
+
+Implementation, simulation testing, and documentation are complete, subject to the documented limitations.
