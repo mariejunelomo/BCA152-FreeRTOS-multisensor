@@ -82,6 +82,26 @@ The OLED displays temperature, humidity, light level, or motion information acco
 
 The system starts in the ACTIVE state. If no motion is detected for 15 seconds, `MotionTask` changes the system state to INACTIVE. When motion is detected again, the system returns to ACTIVE.
 
+### Architecture Diagrams
+
+**System Block Diagram**
+
+![System Block Diagram](docs/architecture/system-block-diagram.png)
+
+**Wokwi Wiring Diagram**
+
+![Wokwi Wiring Diagram](docs/architecture/hardware-wiring-diagram.png)
+
+**FreeRTOS Task Architecture**
+
+![FreeRTOS Task Architecture](docs/architecture/freertos-task-architecture.png)
+
+**Data Flow Diagram**
+
+![Data Flow Diagram](docs/architecture/data-flow-diagram.png)
+
+More details are in the [architecture documentation](docs/architecture/README.md).
+
 ## FreeRTOS Architecture
 
 The system uses FreeRTOS multitasking to divide its operations into five independent tasks. Each task has a specific responsibility, allowing sensor acquisition, alarm handling, motion detection, display management, and user input to operate independently.
@@ -272,6 +292,7 @@ The repository is organized into source files, header files, native unit tests, 
 - **include/** - Header files and shared declarations.
 - **src/** - FreeRTOS tasks, sensor handling, display control, alarm logic, and system-state logic.
 - **test/** - Native unit tests for alarm logic, display navigation, and system-state evaluation.
+- **docs/** - Architecture diagrams, architecture documentation, and the functional test plan.
 - **lib/** - PlatformIO project library directory.
 - **.vscode/** - Visual Studio Code configuration files.
 
