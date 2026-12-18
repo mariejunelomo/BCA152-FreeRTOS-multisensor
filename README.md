@@ -535,3 +535,17 @@ These results were observed in simulation. They are not verification on a physic
 - Ivan Lindel Hayahay
 
 Section B186
+
+## Live Demonstration
+
+The system was demonstrated in the Wokwi simulator.
+
+1. Build the firmware with `pio run -e esp32dev` and start the simulation from `diagram.json`.
+2. Show the initialization messages for the queues, event group, and mutex in the serial monitor.
+3. Turn the rotary encoder to move through the temperature, humidity, light, and motion display modes.
+4. Change the DHT22 temperature below 18 °C and above 30 °C to show the buzzer alarm, then return it to the normal range.
+5. Change the LDR light level and show the light percentage on the OLED.
+6. Stop the PIR motion and wait 15 seconds to show the OLED turning off (INACTIVE).
+7. Trigger motion again to show the OLED turning back on (ACTIVE).
+
+Supporting evidence is available in the [test plan](docs/test-plan.md) and the [architecture documentation](docs/architecture/README.md).
