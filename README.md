@@ -23,6 +23,8 @@ The application is organized into separate FreeRTOS tasks for sensor acquisition
 
 The system includes temperature-based alarm handling, an ACTIVE/INACTIVE room state mechanism, and periodic sensor acquisition. The project also includes native unit tests for selected hardware-independent logic.
 
+This project was developed for BCA152 Laboratory Activity 1. Development, simulation testing, and documentation were performed incrementally using Git and GitHub.
+
 ## Features
 
 - **Temperature Monitoring:** Reads temperature from the DHT22 sensor and displays the value in degrees Celsius.
