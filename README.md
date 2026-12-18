@@ -453,3 +453,22 @@ pio check
 The ESP32 firmware environment reported no defects. The native environment reported 10 low-severity style findings, all classified as `unusedFunction`. These findings indicate that Cppcheck did not identify references to those functions within its analyzed source context. Some are firmware task entry points, while others are hardware-independent logic functions used by the unit tests.
 
 No high- or medium-severity findings were reported. The analysis completed successfully in both environments. The low-severity findings are documented rather than treated as proof of runtime defects.
+
+## Functional Verification
+
+The system was tested in the Wokwi simulator using the circuit in `diagram.json`, and the simulation was demonstrated to the course instructor. Sensor values were changed through the Wokwi component controls, and results were observed on the simulated OLED, the buzzer, and the serial monitor. The full test steps are in the [test plan](docs/test-plan.md).
+
+| Test | Expected result | Result |
+|---|---|---|
+| Firmware build | `pio run -e esp32dev` produces `firmware.bin` and `firmware.elf` for Wokwi | Passed |
+| Temperature and humidity | OLED shows the DHT22 values and follows changes made in Wokwi | Passed in Wokwi |
+| Light level | OLED light percentage changes when the LDR level is changed | Passed in Wokwi |
+| Motion display | Motion mode shows whether the PIR sensor detects movement | Passed in Wokwi |
+| Display navigation | Turning the encoder cycles through the four modes in both directions, with wraparound | Passed in Wokwi |
+| Temperature alarm | Buzzer turns on below 18 °C or above 30 °C and off inside the range | Passed in Wokwi |
+| ACTIVE to INACTIVE | After 15 seconds without motion, the OLED is cleared and turned off | Passed in Wokwi |
+| INACTIVE to ACTIVE | Motion turns the OLED back on with the selected mode | Passed in Wokwi |
+| Unit tests | `pio test -e native` | Passed: 13 of 13 |
+| Static analysis | `pio check` | Passed: 0 high, 0 medium |
+
+These results were observed in simulation. They are not verification on a physical ESP32 board or physical sensors.
