@@ -1,4 +1,17 @@
-# Real-Time Multisensor Room Monitoring System
+# BCA152 - Real-Time Multisensor Room Monitoring System
+
+<p align="center">
+  <img alt="ESP32" src="https://img.shields.io/badge/ESP32-DevKit_C_V4-red">
+  <img alt="ESP-IDF" src="https://img.shields.io/badge/ESP--IDF-6.0.1-red">
+  <img alt="FreeRTOS" src="https://img.shields.io/badge/FreeRTOS-native_APIs-brightgreen">
+  <img alt="PlatformIO" src="https://img.shields.io/badge/PlatformIO-project-orange">
+  <img alt="C++" src="https://img.shields.io/badge/language-C%2B%2B-blue">
+  <img alt="Wokwi" src="https://img.shields.io/badge/Wokwi-simulated-blueviolet">
+  <img alt="Unit tests" src="https://img.shields.io/badge/unit_tests-13_passing-brightgreen">
+  <img alt="Cppcheck" src="https://img.shields.io/badge/cppcheck-0_high_%7C_0_medium-brightgreen">
+</p>
+
+[Overview](#project-overview) · [Architecture](#system-architecture) · [Tasks](#task-design) · [Communication](#inter-task-communication) · [State Machine](#state-machine) · [Build](#building-the-project) · [Tests](#unit-testing) · [Verification](#functional-verification) · [Decisions](#engineering-decisions) · [Limits](#limitations)
 
 ## Project Overview
 
