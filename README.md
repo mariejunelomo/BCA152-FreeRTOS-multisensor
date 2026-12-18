@@ -472,3 +472,18 @@ The system was tested in the Wokwi simulator using the circuit in `diagram.json`
 | Static analysis | `pio check` | Passed: 0 high, 0 medium |
 
 These results were observed in simulation. They are not verification on a physical ESP32 board or physical sensors.
+
+## Engineering Decisions
+
+- **Native ESP-IDF and FreeRTOS APIs in C++:** The project uses ESP-IDF directly instead of the Arduino framework, so tasks, queues, the event group, and the mutex are created with the native FreeRTOS APIs.
+- **Separate alarm queue:** `SensorTask` sends each reading to both `sensorQueue` and `alarmQueue`. The alarm therefore does not depend on `DisplayTask`, which has the lowest priority.
+- **Periodic sampling with `vTaskDelayUntil()`:** Sensor readings stay evenly spaced at 2 seconds, without drift from the time spent reading the sensors.
+- **Latest-value queues:** The display mode, motion status, and system state queues hold one item and are written with `xQueueOverwrite()`, so the receiver always gets the newest value instead of an old backlog.
+- **Non-blocking sensor sends:** `SensorTask` sends readings with a zero timeout, so a full queue never delays sensor sampling.
+- **Single owner for the OLED:** Only `DisplayTask` talks to the SSD1306, which avoids two tasks using the I2C bus at the same time.
+- **Protected serial output:** `safe_printf()` takes `serialMutex` before printing, so messages from different tasks are not interleaved.
+- **Testable logic modules:** Alarm thresholds, display navigation, and state evaluation live in `alarm_logic.cpp`, `display_mode.cpp`, and `system_state.cpp`, which have no hardware dependencies and are unit tested on the PC.
+- **Invalid readings do not trigger the alarm:** A failed DHT22 read marks the temperature as invalid, and the alarm ignores it.
+- **Drivers written with ESP-IDF APIs:** The DHT22 is read with a timing-based GPIO routine, the LDR with the ADC oneshot driver, and the SSD1306 with the ESP-IDF I2C driver, without external display or sensor libraries.
+- **Polled encoder:** `InputTask` checks the encoder every 10 ms instead of using interrupts, which keeps the input handling simple.
+- **Wokwi simulation:** The circuit is simulated in Wokwi so the whole system can be tested without physical components.
