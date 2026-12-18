@@ -318,10 +318,15 @@ The repository is organized into source files, header files, native unit tests, 
 
 Install the following software before working with the project:
 
-- **Visual Studio Code** - Code editor used for project development.
-- **PlatformIO IDE extension** - Provides the PlatformIO project environment and build tools.
-- **Wokwi Simulator extension** - Used to run the ESP32 circuit simulation in Visual Studio Code.
-- **Git** - Used to clone the repository and manage project changes.
+| Software | Configuration |
+|---|---|
+| Visual Studio Code | Development environment |
+| PlatformIO IDE extension | Build, unit tests, and static analysis |
+| ESP-IDF | v6.0.1 (installed by PlatformIO) |
+| Board profile | `esp32dev` (ESP32 DevKit C V4) |
+| Wokwi Simulator extension | Runs the ESP32 circuit in `diagram.json` |
+| GCC (MinGW-w64 on Windows) | Builds the `native` unit tests |
+| Git and GitHub | Version control |
 
 ### Clone the Repository
 
