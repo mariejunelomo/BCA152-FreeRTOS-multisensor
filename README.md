@@ -509,3 +509,29 @@ These results were observed in simulation. They are not verification on a physic
 - Add humidity and light-level alarms.
 - Send readings over Wi-Fi to a dashboard or an MQTT broker and keep a history of the data.
 - Extend the unit tests to the sensor data conversion and queue handling.
+
+## References and Acknowledgments
+
+### References
+
+- [ESP-IDF Programming Guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/)
+- [FreeRTOS Documentation](https://www.freertos.org/Documentation/00-Overview)
+- [PlatformIO Documentation](https://docs.platformio.org/)
+- [PlatformIO Unit Testing](https://docs.platformio.org/en/latest/advanced/unit-testing/index.html)
+- [PlatformIO Static Code Analysis](https://docs.platformio.org/en/latest/advanced/static-code-analysis/index.html)
+- [Wokwi ESP32 Simulator Documentation](https://docs.wokwi.com/)
+- DHT22 temperature and humidity sensor datasheet
+- SSD1306 OLED controller datasheet
+
+### Acknowledgments
+
+- Course instructor: Asst. Prof. Paul Rodolf P. Castor, M.Sc., for the laboratory activity requirements and the required README structure
+- Claude (an AI assistant by Anthropic) was used to help draft parts of this README and its diagrams
+
+### Group Members
+
+- Marie June Lomo
+- Kate Alexia Pansoy
+- Ivan Lindel Hayahay
+
+Section B186
