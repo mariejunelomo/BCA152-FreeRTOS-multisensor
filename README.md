@@ -487,3 +487,15 @@ These results were observed in simulation. They are not verification on a physic
 - **Drivers written with ESP-IDF APIs:** The DHT22 is read with a timing-based GPIO routine, the LDR with the ADC oneshot driver, and the SSD1306 with the ESP-IDF I2C driver, without external display or sensor libraries.
 - **Polled encoder:** `InputTask` checks the encoder every 10 ms instead of using interrupts, which keeps the input handling simple.
 - **Wokwi simulation:** The circuit is simulated in Wokwi so the whole system can be tested without physical components.
+
+## Limitations
+
+- All functional testing was done in the Wokwi simulator. The system has not been verified on a physical ESP32 board or physical sensors.
+- The light level is a relative percentage from the ADC reading, not a calibrated lux value.
+- The alarm thresholds (18 °C and 30 °C) and the 15-second inactivity timeout are fixed in the source code.
+- The encoder is polled every 10 ms, so very fast rotation may miss steps.
+- The encoder push button (SW, GPIO25) is wired and configured as an input but is not used by the application.
+- A sensor reading is dropped if `sensorQueue` or `alarmQueue` is full when it is sent.
+- Unit tests cover only the hardware-independent logic, not the sensor drivers, the OLED driver, or task timing.
+- The `native` static analysis environment reports 10 low-severity `unusedFunction` findings, which are documented rather than fixed.
+- Readings are only shown on the OLED and the serial monitor; they are not logged or sent over a network.
