@@ -56,7 +56,7 @@ static void oled_data(uint8_t data_byte)
 
 static void oled_init(void)
 {
-    i2c_config_t config = {};
+    i2c_config_t config = {0};
 
     config.mode = I2C_MODE_MASTER;
     config.sda_io_num = OLED_SDA_PIN;
@@ -423,10 +423,10 @@ static void oled_write_string(
 
 void DisplayTask(void *pvParameters)
 {
-    SensorData sensorData = {};
+    SensorData sensorData = {0};
 
     DisplayMode currentMode =
-        DisplayMode::TEMPERATURE;
+        DISPLAY_MODE_TEMPERATURE;
 
     SystemState currentState =
         ACTIVE;
@@ -675,7 +675,7 @@ void DisplayTask(void *pvParameters)
 
                 switch (currentMode)
                 {
-                    case DisplayMode::TEMPERATURE:
+                    case DISPLAY_MODE_TEMPERATURE:
                     {
                         char temperatureText[16];
 
@@ -708,7 +708,7 @@ void DisplayTask(void *pvParameters)
                         break;
                     }
 
-                    case DisplayMode::HUMIDITY:
+                    case DISPLAY_MODE_HUMIDITY:
                     {
                         char humidityText[16];
 
@@ -741,7 +741,7 @@ void DisplayTask(void *pvParameters)
                         break;
                     }
 
-                    case DisplayMode::LIGHT:
+                    case DISPLAY_MODE_LIGHT:
                     {
                         char lightText[16];
 
@@ -774,7 +774,7 @@ void DisplayTask(void *pvParameters)
                         break;
                     }
 
-                    case DisplayMode::MOTION:
+                    case DISPLAY_MODE_MOTION:
                     {
                         oled_write_string(
                             2,
