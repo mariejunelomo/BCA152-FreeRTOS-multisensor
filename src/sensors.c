@@ -172,14 +172,14 @@ static bool dht_read(float *temperature, float *humidity)
 
 static void ldr_init(void)
 {
-    adc_oneshot_unit_init_cfg_t init_config = {};
+    adc_oneshot_unit_init_cfg_t init_config = {0};
     init_config.unit_id = LDR_ADC_UNIT;
 
     ESP_ERROR_CHECK(
         adc_oneshot_new_unit(&init_config, &adc_handle)
     );
 
-    adc_oneshot_chan_cfg_t config = {};
+    adc_oneshot_chan_cfg_t config = {0};
     config.bitwidth = ADC_BITWIDTH_DEFAULT;
     config.atten = ADC_ATTEN_DB_12;
 
@@ -258,7 +258,7 @@ void SensorTask(void *pvParameters)
 
     safe_printf("SensorTask started\n");
 
-    SensorData sensorData = {};
+    SensorData sensorData = {0};
     TickType_t lastWakeTime = xTaskGetTickCount();
 
     ldr_init();
