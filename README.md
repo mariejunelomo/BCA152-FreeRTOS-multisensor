@@ -430,6 +430,10 @@ The native environment builds the hardware-independent alarm logic, display navi
 
 The native unit-test execution completed successfully: **13 of 13 test cases passed**. All three test modules (`test_alarm`, `test_display_navigation`, and `test_system_state`) reported a PASSED status.
 
+![Unit test results](docs/images/unit-test-results.png)
+
+*Figure: Output of `pio test -e native` showing all 13 Unity test cases passing.*
+
 These results verify the selected application logic on the host computer. They do not verify sensor readings, FreeRTOS task scheduling, peripheral communication, or complete system behavior in Wokwi or on physical hardware.
 
 ## Static Code Analysis
