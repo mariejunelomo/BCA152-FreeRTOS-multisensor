@@ -9,8 +9,8 @@ The functional tests were run in the Wokwi simulator for VS Code using the circu
 | ID | Test | Command | Expected result | Result |
 |---|---|---|---|---|
 | A1 | Firmware build | `pio run -e esp32dev` | `firmware.bin` and `firmware.elf` created in `.pio/build/esp32dev/` | Passed |
-| A2 | Unit tests | `pio test -e native` | 13 test cases pass (`test_alarm`, `test_display_navigation`, `test_system_state`) | Passed: 13 of 13 |
-| A3 | Static code analysis | `pio check` | No high or medium findings | Passed: 0 high, 0 medium, 10 low (`unusedFunction`) |
+| A2 | Unit tests | `pio test -e native` | 13 test cases pass (`test_alarm`, `test_display_navigation`, `test_system_state`) | Passed: 13 of 13 ([screenshot](images/unit-test-results.png)) |
+| A3 | Static code analysis | `pio check` | No high or medium findings | Passed: 0 high, 0 medium, 11 low ([screenshot](images/static-analysis-results.png)) |
 
 ## 2. Sensor and display tests (Wokwi)
 
