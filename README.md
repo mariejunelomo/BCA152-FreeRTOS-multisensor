@@ -5,7 +5,7 @@
   <img alt="ESP-IDF" src="https://img.shields.io/badge/ESP--IDF-6.0.1-red">
   <img alt="FreeRTOS" src="https://img.shields.io/badge/FreeRTOS-native_APIs-brightgreen">
   <img alt="PlatformIO" src="https://img.shields.io/badge/PlatformIO-project-orange">
-  <img alt="C++" src="https://img.shields.io/badge/language-C%2B%2B-blue">
+  <img alt="C" src="https://img.shields.io/badge/language-C-blue">
   <img alt="Wokwi" src="https://img.shields.io/badge/Wokwi-simulated-blueviolet">
   <img alt="Unit tests" src="https://img.shields.io/badge/unit_tests-13_passing-brightgreen">
   <img alt="Cppcheck" src="https://img.shields.io/badge/cppcheck-0_high_%7C_0_medium-brightgreen">
@@ -15,7 +15,7 @@
 
 ## Project Overview
 
-The Real-Time Multisensor Room Monitoring System is an ESP32-based room monitoring project developed using C++, ESP-IDF, and native FreeRTOS APIs. It is designed for simulation using the Wokwi platform.
+The Real-Time Multisensor Room Monitoring System is an ESP32-based room monitoring project developed using C, ESP-IDF, and native FreeRTOS APIs. It is designed for simulation using the Wokwi platform.
 
 The system monitors environmental conditions and room activity using a DHT22 temperature and humidity sensor, a photoresistor (LDR), and a PIR motion sensor. Users can navigate the displayed information using a rotary encoder, while an SSD1306 OLED presents the monitoring data.
 
@@ -41,7 +41,7 @@ This project was developed for BCA152 Laboratory Activity 1. Development, simula
 
 ## Learning Objectives
 
-- Understand how to develop an ESP32 application using C++, ESP-IDF, and native FreeRTOS APIs.
+- Understand how to develop an ESP32 application using C, ESP-IDF, and native FreeRTOS APIs.
 - Apply multitasking by dividing the monitoring system into independent tasks with appropriate responsibilities and priorities.
 - Use FreeRTOS queues to exchange sensor readings, display selections, motion information, and system states between tasks.
 - Apply mutexes to protect shared resources and event groups to communicate system events.
@@ -205,7 +205,7 @@ Tasks use delays and queue operations to avoid continuously consuming processing
 - `MotionTask` and `InputTask` use timed delays between polling operations.
 - `DisplayTask` uses queue operations and timed delays while processing display updates.
 
-The task creation settings are defined in `src/main.cpp`.
+The task creation settings are defined in `src/main.c`.
 
 ## Inter-Task Communication
 
@@ -241,13 +241,13 @@ Tasks set or clear these event bits as the corresponding system conditions chang
 
 The application uses `serialMutex` to protect shared serial output from simultaneous access by multiple tasks.
 
-The `safe_printf()` function in `src/rtos_objects.cpp` takes the mutex before calling `vprintf()` and releases it afterward. This prevents serial messages from different tasks from being written at the same time and becoming interleaved.
+The `safe_printf()` function in `src/rtos_objects.c` takes the mutex before calling `vprintf()` and releases it afterward. This prevents serial messages from different tasks from being written at the same time and becoming interleaved.
 
-The mutex is created in `src/main.cpp` before tasks and other initialization messages use `safe_printf()`.
+The mutex is created in `src/main.c` before tasks and other initialization messages use `safe_printf()`.
 
 ### Initialization and Error Handling
 
-The queues, event group, and mutex are initialized in `src/main.cpp`. The application checks whether each object was successfully created. If an object cannot be created, initialization stops instead of continuing with an invalid handle.
+The queues, event group, and mutex are initialized in `src/main.c`. The application checks whether each object was successfully created. If an object cannot be created, initialization stops instead of continuing with an invalid handle.
 
 The communication object declarations are defined in `include/rtos_objects.h`.
 
@@ -281,7 +281,7 @@ The current motion detection status is sent separately through `motionQueue`, wh
 
 The `DisplayTask` receives state updates and controls the OLED display accordingly. It powers on the display in the `ACTIVE` state and clears and powers it off in the `INACTIVE` state.
 
-The state evaluation logic is implemented in `src/system_state.cpp`, while the PIR monitoring and state transitions are handled in `src/motion.cpp`.
+The state evaluation logic is implemented in `src/system_state.c`, while the PIR monitoring and state transitions are handled in `src/motion.c`.
 
 ## Repository Structure
 
@@ -308,9 +308,9 @@ The repository is organized into source files, header files, native unit tests, 
 
 ### Unit Test Files
 
-- test/test_alarm/test_alarm.cpp
-- test/test_display_navigation/test_display_navigation.cpp
-- test/test_system_state/test_system_state.cpp
+- test/test_alarm/test_alarm.c
+- test/test_display_navigation/test_display_navigation.c
+- test/test_system_state/test_system_state.c
 
 ## Getting Started
 
@@ -475,17 +475,18 @@ These results were observed in simulation. They are not verification on a physic
 
 ## Engineering Decisions
 
-- **Native ESP-IDF and FreeRTOS APIs in C++:** The project uses ESP-IDF directly instead of the Arduino framework, so tasks, queues, the event group, and the mutex are created with the native FreeRTOS APIs.
+- **Native ESP-IDF and FreeRTOS APIs in C:** The project uses ESP-IDF directly instead of the Arduino framework, so tasks, queues, the event group, and the mutex are created with the native FreeRTOS APIs.
 - **Separate alarm queue:** `SensorTask` sends each reading to both `sensorQueue` and `alarmQueue`. The alarm therefore does not depend on `DisplayTask`, which has the lowest priority.
 - **Periodic sampling with `vTaskDelayUntil()`:** Sensor readings stay evenly spaced at 2 seconds, without drift from the time spent reading the sensors.
 - **Latest-value queues:** The display mode, motion status, and system state queues hold one item and are written with `xQueueOverwrite()`, so the receiver always gets the newest value instead of an old backlog.
 - **Non-blocking sensor sends:** `SensorTask` sends readings with a zero timeout, so a full queue never delays sensor sampling.
 - **Single owner for the OLED:** Only `DisplayTask` talks to the SSD1306, which avoids two tasks using the I2C bus at the same time.
 - **Protected serial output:** `safe_printf()` takes `serialMutex` before printing, so messages from different tasks are not interleaved.
-- **Testable logic modules:** Alarm thresholds, display navigation, and state evaluation live in `alarm_logic.cpp`, `display_mode.cpp`, and `system_state.cpp`, which have no hardware dependencies and are unit tested on the PC.
+- **Testable logic modules:** Alarm thresholds, display navigation, and state evaluation live in `alarm_logic.c`, `display_mode.c`, and `system_state.c`, which have no hardware dependencies and are unit tested on the PC.
 - **Invalid readings do not trigger the alarm:** A failed DHT22 read marks the temperature as invalid, and the alarm ignores it.
 - **Drivers written with ESP-IDF APIs:** The DHT22 is read with a timing-based GPIO routine, the LDR with the ADC oneshot driver, and the SSD1306 with the ESP-IDF I2C driver, without external display or sensor libraries.
 - **Polled encoder:** `InputTask` checks the encoder every 10 ms instead of using interrupts, which keeps the input handling simple.
+- **Written in C:** The firmware and the unit tests are written in C (`.c` files), matching the C examples in the ESP-IDF documentation. The display modes use a plain C `enum` (`DISPLAY_MODE_TEMPERATURE` to `DISPLAY_MODE_MOTION`).
 - **Wokwi simulation:** The circuit is simulated in Wokwi so the whole system can be tested without physical components.
 
 ## Limitations
