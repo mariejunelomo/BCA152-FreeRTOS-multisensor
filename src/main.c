@@ -29,7 +29,7 @@
 // APP MAIN
 // =========================================================
 
-extern "C" void app_main(void)
+void app_main(void)
 {
     // Serial mutex must exist before any safe_printf() call
 
