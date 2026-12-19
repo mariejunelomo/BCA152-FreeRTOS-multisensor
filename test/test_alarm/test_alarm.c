@@ -1,10 +1,8 @@
 #include <unity.h>
 #include "alarm.h"
 
-extern "C" {
 void setUp(void) {}
 void tearDown(void) {}
-}
 
 void test_below_lower_threshold_is_low(void)
 {
