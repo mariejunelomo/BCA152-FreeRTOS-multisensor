@@ -1,10 +1,8 @@
 #include <unity.h>
 #include "system_state.h"
 
-extern "C" {
 void setUp(void) {}
 void tearDown(void) {}
-}
 
 void test_active_without_timeout_stays_active(void)
 {
