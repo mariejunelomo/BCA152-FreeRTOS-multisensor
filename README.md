@@ -449,12 +449,16 @@ pio check
 | Environment | Status | High | Medium | Low |
 |---|---|---:|---:|---:|
 | `esp32dev` | PASSED | 0 | 0 | 0 |
-| `native` | PASSED | 0 | 0 | 10 |
-| **Total** | **2 succeeded** | **0** | **0** | **10** |
+| `native` | PASSED | 0 | 0 | 11 |
+| **Total** | **2 succeeded** | **0** | **0** | **11** |
+
+![Static code analysis results](docs/images/static-analysis-results.png)
+
+*Figure: Output of `pio check` after the conversion to C: both environments passed with 0 high and 0 medium findings.*
 
 ### Findings and Interpretation
 
-The ESP32 firmware environment reported no defects. The native environment reported 10 low-severity style findings, all classified as `unusedFunction`. These findings indicate that Cppcheck did not identify references to those functions within its analyzed source context. Some are firmware task entry points, while others are hardware-independent logic functions used by the unit tests.
+The ESP32 firmware environment reported no defects. The native environment reported 11 low-severity style findings, such as `unusedFunction`. These findings indicate that Cppcheck did not identify references to those functions within its analyzed source context. Some are firmware task entry points, while others are hardware-independent logic functions used by the unit tests.
 
 No high- or medium-severity findings were reported. The analysis completed successfully in both environments. The low-severity findings are documented rather than treated as proof of runtime defects.
 
@@ -502,7 +506,7 @@ These results were observed in simulation. They are not verification on a physic
 - The encoder push button (SW, GPIO25) is wired and configured as an input but is not used by the application.
 - A sensor reading is dropped if `sensorQueue` or `alarmQueue` is full when it is sent.
 - Unit tests cover only the hardware-independent logic, not the sensor drivers, the OLED driver, or task timing.
-- The `native` static analysis environment reports 10 low-severity `unusedFunction` findings, which are documented rather than fixed.
+- The `native` static analysis environment reports 11 low-severity style findings, which are documented rather than fixed.
 - Readings are only shown on the OLED and the serial monitor; they are not logged or sent over a network.
 
 ## Future Improvements
