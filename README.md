@@ -285,32 +285,63 @@ The state evaluation logic is implemented in `src/system_state.c`, while the PIR
 
 ## Repository Structure
 
-The repository is organized into source files, header files, native unit tests, and project configuration files.
+```text
+BCA152-FreeRTOS-multisensor/
+├── .vscode/
+│   └── extensions.json
+├── docs/
+│   ├── architecture/   # Architecture diagrams and documentation
+│   │   ├── data-flow-diagram.png
+│   │   ├── freertos-task-architecture.png
+│   │   ├── hardware-wiring-diagram.png
+│   │   ├── README.md
+│   │   └── system-block-diagram.png
+│   ├── images/         # Unit test and static analysis screenshots
+│   │   ├── static-analysis-results.png
+│   │   └── unit-test-results.png
+│   └── test-plan.md    # Functional test plan and results
+├── include/            # Header files and shared declarations
+│   ├── alarm.h
+│   ├── display.h
+│   ├── display_mode.h
+│   ├── input.h
+│   ├── motion.h
+│   ├── README
+│   ├── rtos_objects.h
+│   ├── sensors.h
+│   └── system_state.h
+├── lib/                # PlatformIO library folder (unused)
+│   └── README
+├── src/
+│   ├── alarm.c         # AlarmTask: buzzer control
+│   ├── alarm_logic.c   # Temperature thresholds (unit tested)
+│   ├── CMakeLists.txt
+│   ├── display.c       # DisplayTask: SSD1306 OLED
+│   ├── display_mode.c  # Display mode navigation (unit tested)
+│   ├── input.c         # InputTask: rotary encoder
+│   ├── main.c          # app_main(): RTOS objects and task creation
+│   ├── motion.c        # MotionTask: PIR and 15 s timeout
+│   ├── rtos_objects.c  # Queues, event group, mutex, safe_printf()
+│   ├── sensors.c       # SensorTask: DHT22 and LDR
+│   └── system_state.c  # ACTIVE / INACTIVE logic (unit tested)
+├── test/               # Native Unity unit tests
+│   ├── test_alarm/
+│   │   └── test_alarm.c
+│   ├── test_display_navigation/
+│   │   └── test_display_navigation.c
+│   ├── test_system_state/
+│   │   └── test_system_state.c
+│   └── README
+├── .gitignore
+├── CMakeLists.txt
+├── diagram.json        # Wokwi circuit
+├── platformio.ini      # esp32dev and native environments, cppcheck
+├── README.md
+├── sdkconfig.esp32dev  # ESP-IDF configuration
+└── wokwi.toml          # Wokwi firmware and ELF paths
+```
 
-### Main Directories
-
-- **include/** - Header files and shared declarations.
-- **src/** - FreeRTOS tasks, sensor handling, display control, alarm logic, and system-state logic.
-- **test/** - Native unit tests for alarm logic, display navigation, and system-state evaluation.
-- **docs/** - Architecture diagrams, architecture documentation, and the functional test plan.
-- **lib/** - PlatformIO project library directory.
-- **.vscode/** - Visual Studio Code configuration files.
-
-### Main Configuration Files
-
-- **CMakeLists.txt** - ESP-IDF project build configuration.
-- **platformio.ini** - PlatformIO environments and settings.
-- **sdkconfig.esp32dev** - ESP32 build configuration.
-- **diagram.json** - Wokwi circuit configuration.
-- **wokwi.toml** - Wokwi firmware and ELF configuration.
-- **.gitignore** - Git ignore rules.
-- **README.md** - Project documentation.
-
-### Unit Test Files
-
-- test/test_alarm/test_alarm.c
-- test/test_display_navigation/test_display_navigation.c
-- test/test_system_state/test_system_state.c
+Hardware-independent logic (`alarm_logic.c`, `display_mode.c`, `system_state.c`) is kept separate from the FreeRTOS tasks so it can be unit tested on the PC.
 
 ## Getting Started
 
