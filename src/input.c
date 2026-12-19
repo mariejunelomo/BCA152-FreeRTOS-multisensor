@@ -10,7 +10,7 @@
 
 void InputTask(void *pvParameters)
 {
-    DisplayMode currentMode = DisplayMode::TEMPERATURE;
+    DisplayMode currentMode = DISPLAY_MODE_TEMPERATURE;
 
     int lastCLK = gpio_get_level(ENCODER_CLK_PIN);
 
